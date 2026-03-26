@@ -1,0 +1,69 @@
+import React from "react";
+import Navbar from "../navbar/Navbar";
+import NavMobile from "../navbar/NavMobile";
+import timetable from "../database/Timetable";
+
+
+const StudentDash = () => {
+  const date = new Date();
+  const today = new Date().toLocaleDateString("en-US", {
+    weekday: "long"
+    });
+    const day = Object.values(timetable).find(
+      (d) => d.day === today
+      
+    )
+    console.log(day)
+  
+
+
+
+
+  return (
+    <>
+      <div className="w-screen relative h-full lg:w-220 lg:h-170 md:w-screen md:h-screen sm:w-screen sm:h-full  flex  bg-gray-300 overflow-hidden sm-rounded-0 md:rounded-2xl border-0 lg:border-2 lg:border-gray-300 rounded-0">
+        <div className="hidden lg:block">
+          <Navbar />
+        </div>
+
+        {/* Mobile Navbar */}
+        <div className="block lg:hidden">
+          <NavMobile />
+        </div>
+
+        <div className="body w-full h-full  ">
+          <div className="w-full flex items-center justify-center bg-yellow-400 h-25">
+            <h1 className=" text-3xl uppercase font-bold ">Student Pannel</h1>
+          </div>
+          <div className="Classruitine bg-gray-300 h-full w-full overflow-auto">
+            <div className="Todays_class mt-4 w-full flex items-center justify-center h-12">
+              <h1 className="text-2xl font-bold uppercase">{today} Class</h1>
+            </div>
+            {/* class time table */}
+            <div className="classes pt-4 overflow-auto  w-full  flex flex-col items-center justify-center">
+              <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-2 sm:grid-cols-2  gap-4 ">
+                {/* cards */}
+                {day.classes.map((item, index) => (
+                  <div className="bg-white p-4 lg:w-40 md:w-40 sm:w-35 w-35 h-30 lg:h-35 md:h-35 sm:h-30 rounded-2xl flex items-center justify-center flex-col space-y-2">
+                    <h1 className="lg:text-2xl text-xl text-center uppercase font-bold">{item.subject}</h1>
+                    <h3 className="text-m lg:text-xl uppercase text-wrap">{item.teacher}</h3>
+                    <h3 className="text-m lg:text-m text-green-500  text-wrap">{item.time}</h3>
+                  </div>
+                ))}
+                
+                  
+                
+                {/* cards end */}
+              </div>
+              <div className="mt-12">
+                <h1 className="text-xl font-bold ">Date - {date.toLocaleDateString()}</h1>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default StudentDash;
