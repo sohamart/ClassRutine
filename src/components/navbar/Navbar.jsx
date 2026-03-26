@@ -2,7 +2,7 @@ import React from 'react'
 
 const Navbar = () => {
   return (
-    <div className='w-65 bg-black h-full'>
+    <div className='w-65 rounded-br-2xl bg-black h-full'>
       
     </div>
   )
